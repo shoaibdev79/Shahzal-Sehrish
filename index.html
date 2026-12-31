@@ -289,7 +289,7 @@ body.ur section.grand .fam p{font-size:16.5px;line-height:2}
 </div>
 </div></section>
 
-<section class="event-sec" style="--bg:var(--img-mehndi)"><div class="card">
+<section class="event-sec" id="mehndiSec" style="--bg:var(--img-mehndi)"><div class="card">
 <div class="ev-num" data-en="01 / 02" data-ur="۰۱ / ۰۲">01 / 02</div>
 <h2 class="script" data-en="Mehndi" data-ur="مہندی">Mehndi</h2>
 <div class="ev-row"><div class="ev-ico">▦</div><div><div class="t" data-en="Friday, 8 January 2027" data-ur="جمعہ، ۸ جنوری ۲۰۲۷">Friday, 8 January 2027</div><div class="s" data-en="7:00 PM onwards" data-ur="شام ۷ بجے سے">7:00 PM onwards</div></div></div>
@@ -298,7 +298,7 @@ body.ur section.grand .fam p{font-size:16.5px;line-height:2}
 <a class="btn btn-line" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mehndi+%E2%80%94+Shazal+%26+Sehrish+AttaUllah&dates=20270108T140000Z/20270108T170000Z&location=Sitara+Gold+City%2C+House+%23+D-412%2C+Faisalabad" target="_blank" rel="noopener" data-en="Add to Calendar" data-ur="کیلنڈر میں شامل کریں">Add to Calendar</a></div>
 </div><div class="bless-pill" data-en="✦ Tap anywhere for a shower of blessings" data-ur="✦ دعاؤں کی بارش کے لیے کہیں بھی دبائیں">✦ Tap anywhere for a shower of blessings</div></section>
 
-<section class="event-sec" style="--bg:var(--img-baraat-event)"><div class="card">
+<section class="event-sec" id="baraatSec" style="--bg:var(--img-baraat-event)"><div class="card">
 <div class="ev-num" data-en="02 / 02" data-ur="۰۲ / ۰۲">02 / 02</div>
 <h2 class="script" data-en="Baraat" data-ur="بارات">Baraat</h2>
 <div class="ev-row"><div class="ev-ico">▦</div><div><div class="t" data-en="Saturday, 9 January 2027" data-ur="ہفتہ، ۹ جنوری ۲۰۲۷">Saturday, 9 January 2027</div><div class="s" data-en="Nikkah — 1:00 PM<br>Rukhsati — 4:00 PM" data-ur="نکاح — دوپہر ۱ بجے<br>رخصتی — شام ۴ بجے">Nikkah — 1:00 PM<br>Rukhsati — 4:00 PM</div></div></div>
@@ -352,7 +352,12 @@ setInterval(tick,1000);tick();
 // greeting tabs
 let greetEv='mehndi';
 function setGreet(ev){greetEv=ev;tabMehndi.classList.toggle('on',ev==='mehndi');tabBaraat.classList.toggle('on',ev==='baraat');}
-tabMehndi.onclick=()=>setGreet('mehndi');tabBaraat.onclick=()=>setGreet('baraat');setGreet('mehndi');
+function goEvent(ev){setGreet(ev);const t=document.getElementById(ev==='mehndi'?'mehndiSec':'baraatSec');if(!t)return;
+const de=document.documentElement;de.style.scrollSnapType='none';
+t.scrollIntoView({behavior:'smooth',block:'start'});
+let done=false;const restore=()=>{if(done)return;done=true;de.style.scrollSnapType='';};
+addEventListener('scrollend',restore,{once:true});setTimeout(restore,1400);}
+tabMehndi.onclick=()=>goEvent('mehndi');tabBaraat.onclick=()=>goEvent('baraat');setGreet('mehndi');
 // scratch
 (()=>{const c=document.getElementById('scratch');if(!c)return;const x=c.getContext('2d');
 const g=x.createRadialGradient(135,135,20,135,135,160);g.addColorStop(0,'#d8bd85');g.addColorStop(1,'#a9823f');
